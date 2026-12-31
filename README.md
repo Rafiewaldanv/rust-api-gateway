@@ -20,17 +20,17 @@ The gateway listens on `http://127.0.0.1:8080` and forwards `/api/*` requests to
 ### 2. Connect to an External Backend (e.g., Go Service on Port 3000)
 ```bash
 # PowerShell
-$env:UPSTREAM_URL="[http://127.0.0.1:3000](http://127.0.0.1:3000)"
+$env:UPSTREAM_URL="http://127.0.0.1:3000"
 cargo run --release
 ```
 
 ### 3. Test Endpoints
 ```bash
 # Send an authenticated request
-curl -i -H "X-API-Key: client_live_alpha_123" [http://127.0.0.1:8080/api/orders](http://127.0.0.1:8080/api/orders)
+curl -i -H "X-API-Key: client_live_alpha_123" http://127.0.0.1:8080/api/orders
 
 # Inspect live gateway metrics
-curl [http://127.0.0.1:8080/gateway/metrics](http://127.0.0.1:8080/gateway/metrics)
+curl http://127.0.0.1:8080/gateway/metrics
 ```
 
 ## Running Tests
